@@ -1,0 +1,26 @@
+[package]
+name = "fogless-sdk"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.78"
+license = "MIT"
+description = "Official Rust SDK for Fogless by Maikers — Solana History & DAS JSON-RPC, Streamable HTTP MCP 2026-07-28, Encoded Archive SQL, and Ed25519 receipt verification."
+repository = "https://github.com/maikershq/fogless-sdk-rust"
+homepage = "https://docs.maikers.com/sdk/fogless"
+documentation = "https://docs.maikers.com/sdk/fogless"
+keywords = ["fogless", "solana", "mcp", "json-rpc", "sdk"]
+categories = ["api-bindings", "cryptography", "web-programming::http-client"]
+
+[dependencies]
+base64 = "0.22"
+ed25519-dalek = "2"
+hex = "0.4"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+thiserror = "2"
+tokio = { version = "1", features = ["sync", "time"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "net", "io-util", "rt-multi-thread", "sync", "time"] }

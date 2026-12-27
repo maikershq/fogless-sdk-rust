@@ -1,0 +1,33 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName sans-serif
+skinparam componentStyle rectangle
+
+actor "Rust Bot / Indexer" as Caller
+package "fogless-sdk (Rust / Tokio)" {
+  component "FoglessClient" as Client
+  component "JSON-RPC (/api/rpc)" as Rpc
+  component "MCP 2026-07-28 (/mcp)" as Mcp
+  component "Encoded SQL (/api/encoded/sql)" as Sql
+  component "ed25519-dalek Verifier" as Verify
+}
+
+cloud "fogless.xyz" {
+  interface "POST /api/rpc" as EpRpc
+  interface "POST /mcp" as EpMcp
+  interface "GET/POST /api/encoded/sql" as EpSql
+  interface "Public REST & /.well-known" as EpPub
+}
+
+Caller --> Client
+Client --> Rpc
+Client --> Mcp
+Client --> Sql
+Mcp --> Verify
+Rpc --> EpRpc : Bearer fgl_...
+Mcp --> EpMcp : Bearer fgl_...
+Sql --> EpSql : Bearer fgl_...
+Client --> EpPub : No key required
+Verify --> EpPub : Fetch receipt key
+@enduml

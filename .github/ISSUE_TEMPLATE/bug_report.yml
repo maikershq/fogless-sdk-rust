@@ -1,0 +1,17 @@
+name: Bug Report
+description: Report a defect in the Fogless Rust SDK
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      placeholder: Describe the issue (never paste real fgl_ API keys).
+    validations:
+      required: true
+  - type: input
+    id: rustc
+    attributes:
+      label: rustc Version
+    validations:
+      required: true
